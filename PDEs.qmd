@@ -163,20 +163,21 @@ using LinearSolve
 #| echo: true
 #| output: false
 using IncompleteLU, OrdinaryDiffEqSDIRK
-function incompletelu(W, du, u, p, t, newW, Plprev, Prprev, solverdata)
-    if newW === nothing || newW
-        Pl = ilu(convert(AbstractMatrix, W), τ = 50.0)
-    else
-        Pl = Plprev
-    end
-    Pl, nothing
+function incompletelu(A, p)
+    return ilu(convert(AbstractMatrix, A); τ = 50.0), I
 end
-@time solve(brusselator_sparse,
-    KenCarp47(linsolve = KrylovJL(precs = incompletelu)));
+@time solve(
+    brusselator_sparse,
+    KenCarp47(linsolve = KrylovJL(precs = incompletelu), concrete_jac = true);
+    tstops = [1.1],
+);
 ```
 ```{julia}
-@time solve(brusselator_sparse,
-    KenCarp47(linsolve = KrylovJL(precs = incompletelu)));
+@time solve(
+    brusselator_sparse,
+    KenCarp47(linsolve = KrylovJL(precs = incompletelu), concrete_jac = true);
+    tstops = [1.1],
+);
 ```
 
 ---
