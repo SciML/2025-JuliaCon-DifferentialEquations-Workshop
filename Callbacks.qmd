@@ -341,13 +341,13 @@ stuck_time = sol.t[end]
 Sometimes you may want to track multiple simultaneous continuous conditions.
 For example, let's model the ball in a room, where there are two vertical walls
 along with the floor. We will want to bounce the ball if it hits any of the
-walls or the floor. We do this via `VectorContinuousCallback`. It's almost the
-same as `ContinuousCallback` except that it allows for a vector of conditions
-where an event triggers at the first condition to be equal to zero.
+walls or the floor. A `VectorContinuousCallback` passes one signed flag per
+condition to `affect!`. A nonzero flag marks a crossing. At a corner both
+conditions can trigger, so we check the floor and wall flags independently.
 
 ## Multiple Walls: VectorContinuousCallback
 
-Let's start by setting up the model. Now we have $x'' = -g$ and $y'' = 0$ leading
+Let's start by setting up the model. Now we have $y'' = -g$ and $x'' = 0$ leading
 to the system of equations:
 
 ## Multiple Walls: VectorContinuousCallback
@@ -376,11 +376,12 @@ function condition(out, u, t, integrator)
     out[2] = (u[3] - 10.0)u[3]
 end
 
-function affect!(integrator, idx)
-    if idx == 1
-        integrator.u[2] = -0.9integrator.u[2]
-    elseif idx == 2
-        integrator.u[4] = -0.9integrator.u[4]
+function affect!(integrator, events)
+    if events[1] != 0
+        integrator.u[2] *= -0.9
+    end
+    if events[2] != 0
+        integrator.u[4] *= -0.9
     end
 end
 cb = DE.VectorContinuousCallback(condition, affect!, 2)
