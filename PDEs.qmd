@@ -185,12 +185,19 @@ brusselator_timed = @time solve(brusselator_sparse,
 #| include: false
 include(joinpath(@__DIR__, "brusselator_reference.jl"))
 reference = brusselator_reference(brusselator_sparse, 1.1)
-for (name, sol) in (("warmup", brusselator_warmup), ("timed", brusselator_timed))
+endpoint_errors = map((("warmup", brusselator_warmup), ("timed", brusselator_timed))) do (name, sol)
     successful_retcode(sol) && sol.t[end] == 11.5 ||
         error("Preconditioned Brusselator $name solve returned $(sol.retcode) at t = $(sol.t[end])")
     endpoint_error = maximum(abs, sol.u[end] - reference)
     endpoint_error < BRUSSELATOR_ENDPOINT_TOLERANCE ||
         error("Preconditioned Brusselator $name endpoint error $endpoint_error is outside the accuracy target (< $BRUSSELATOR_ENDPOINT_TOLERANCE)")
+    return endpoint_error
+end
+message = "Brusselator endpoint check passed: warmup error $(endpoint_errors[1]), timed error $(endpoint_errors[2]), tolerance $BRUSSELATOR_ENDPOINT_TOLERANCE"
+println(message)
+if haskey(ENV, "BRUSSELATOR_CHECK_LOG")
+    # Quarto captures the output of hidden cells. Keep an optional verification log.
+    open(io -> println(io, message), ENV["BRUSSELATOR_CHECK_LOG"], "a")
 end
 ```
 

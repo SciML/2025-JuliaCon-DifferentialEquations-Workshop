@@ -27,6 +27,8 @@ The rendered deck shows the CUDA examples as code. Run them on a CUDA-capable ma
 #| eval: false
 
 using DiffEqGPU, OrdinaryDiffEq, CUDA
+using LinearAlgebra: mul!
+
 function linear_ode(du, u, p, t)
     mul!(du, p, u)
 end
@@ -53,7 +55,6 @@ solve(prob, Tsit5())
 
 ```{julia}
 #| echo: true
-#| output: false
 #| eval: false
 
 using DiffEqGPU, OrdinaryDiffEq, CUDA
@@ -69,12 +70,8 @@ p = [10.0f0, 28.0f0, 8 / 3.0f0]
 prob = ODEProblem(lorenz, u0, tspan, p)
 prob_func = (prob, ctx) -> remake(prob, p = rand(Float32, 3) .* p)
 monteprob = EnsembleProblem(prob, prob_func = prob_func, safetycopy = false)
-@time solve(monteprob, Tsit5(), EnsembleGPUArray(CUDA.CUDABackend()),
-            trajectories = 10_000, saveat = 1.0f0);
-```
-
-```{julia}
-#| eval: false
+solve(monteprob, Tsit5(), EnsembleGPUArray(CUDA.CUDABackend()),
+    trajectories = 10_000, saveat = 1.0f0);
 @time solve(monteprob, Tsit5(), EnsembleGPUArray(CUDA.CUDABackend()), trajectories = 10_000, saveat = 1.0f0);
 ```
 
@@ -93,9 +90,8 @@ monteprob = EnsembleProblem(prob, prob_func = prob_func, safetycopy = false)
 
 ```{julia}
 #| echo: true
-#| output: false
 #| eval: false
-using StaticArrays
+using DiffEqGPU, OrdinaryDiffEq, CUDA, StaticArrays
 
 function lorenz2(u, p, t)
     du1 = p[1] * (u[2] - u[1])
@@ -110,11 +106,8 @@ p = @SVector [10.0f0, 28.0f0, 8 / 3.0f0]
 prob = ODEProblem{false}(lorenz2, u0, tspan, p)
 prob_func = (prob, ctx) -> remake(prob, p = (@SVector rand(Float32, 3)) .* p)
 monteprob = EnsembleProblem(prob, prob_func = prob_func, safetycopy = false)
-@time solve(monteprob, GPUTsit5(), EnsembleGPUKernel(CUDA.CUDABackend()),
-    trajectories = 10_000, saveat = 1.0f0)
-```
-```{julia}
-#| eval: false
+solve(monteprob, GPUTsit5(), EnsembleGPUKernel(CUDA.CUDABackend()),
+    trajectories = 10_000, saveat = 1.0f0);
 @time solve(monteprob, GPUTsit5(), EnsembleGPUKernel(CUDA.CUDABackend()),
     trajectories = 10_000, saveat = 1.0f0);
 ```
