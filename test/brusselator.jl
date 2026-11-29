@@ -10,7 +10,9 @@ chapter = joinpath(@__DIR__, "..", "PDEs.qmd")
 slides = split(read(chapter, String), r"^## "m)
 for title in ("Brusselator in Julia", "Brusselator in Julia (cont)", "Sparse Jacobian")
     for cell in julia_cells(slides, title)
-        include_string(@__MODULE__, cell, chapter)
+        # The sparse Jacobian setup is followed by unrelated default-solver timings.
+        setup = first(split(cell, r"^@time "m; limit = 2))
+        include_string(@__MODULE__, setup, chapter)
     end
 end
 
@@ -23,10 +25,11 @@ include(joinpath(@__DIR__, "..", "brusselator_reference.jl"))
     reference = brusselator_reference(brusselator_sparse, 1.1)
     cells = filter(cell -> !startswith(cell, "#| include: false"), julia_cells(slides, "Preconditioned Krylov"))
     @test length(cells) == 2
-    for (index, cell) in enumerate(cells)
+    for (name, cell) in zip(("warmup", "timed"), cells)
         sol = include_string(@__MODULE__, cell, chapter)
         endpoint_error = maximum(abs, sol.u[end] - reference)
-        println("Krylov cell $index: $(sol.retcode), t = $(sol.t[end]), max endpoint error = $endpoint_error")
+        println("Brusselator $name: retcode=$(sol.retcode) t=$(sol.t[end]) ",
+            "max_endpoint_error=$endpoint_error tolerance=$BRUSSELATOR_ENDPOINT_TOLERANCE")
         @test successful_retcode(sol)
         @test sol.t[end] == 11.5
         @test endpoint_error < BRUSSELATOR_ENDPOINT_TOLERANCE

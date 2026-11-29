@@ -1,12 +1,13 @@
 import DifferentialEquations as DE
-import Plots
 using Test
 
 chapter = joinpath(@__DIR__, "..", "Callbacks.qmd")
 for slide in split(read(chapter, String), r"^## "m)
     startswith(slide, "Multiple Walls: VectorContinuousCallback\n") || continue
     for cell in eachmatch(r"^```\{julia\}\n(.*?)^```$"ms, slide)
-        include_string(@__MODULE__, cell[1], chapter)
+        # Exercise the slide's trajectory without starting a plotting backend.
+        code = first(split(cell[1], r"^Plots\.plot\("m; limit = 2))
+        include_string(@__MODULE__, code, chapter)
     end
 end
 
@@ -42,4 +43,12 @@ end
     @test any(x -> abs(x) <= tol, wall_positions)
     # Free fall from rest at a height of 50 under gravity 9.8.
     @test !isempty(floor_times) && first(floor_times) ≈ sqrt(2 * 50 / 9.8)
+end
+
+@testset "Simultaneous floor and wall impact" begin
+    vy, vx = -2.0, 3.0
+    corner = (u = [0.0, vy, 10.0, vx],)
+    affect!(corner, [-1, 1])
+    @test corner.u[2] == -0.9 * vy
+    @test corner.u[4] == -0.9 * vx
 end
