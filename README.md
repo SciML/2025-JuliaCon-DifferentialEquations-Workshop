@@ -33,7 +33,10 @@ Run these commands after instantiating the project.
 ```sh
 julia --project test/pde.jl
 julia --project test/gpu.jl
+julia --project test/resolve.jl
 ```
 
-On a machine with a working CUDA device, run `julia --project test/gpu.jl --cuda`
-to check both ensemble backends on the device and the within-problem CUDA example.
+The GPU examples require CUDA.jl 6.2 or later and a working CUDA device. On such a
+machine, run `julia --project test/gpu.jl --cuda` to check both ensemble backends,
+including the adaptive solves shown in the slides, and the within-problem CUDA
+example.

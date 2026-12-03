@@ -58,6 +58,17 @@ end
 end
 
 if ARGS == ["--cuda"]
+    @testset "Displayed adaptive ensemble solves" begin
+        cells = filter(cell -> occursin("@time solve(monteprob", cell), lesson_chunks("GPUs.qmd"))
+        @test length(cells) == 4
+        for cell in cells
+            solution = include_string(Main, cell, "GPUs.qmd")
+            @test length(solution.u) == 10_000
+            @test all(successful_retcode, solution.u)
+            @test all(trajectory -> trajectory.t[end] == trajectory.prob.tspan[2], solution.u)
+        end
+    end
+
     load_chunk("GPUs.qmd", "function linear_ode"; before = "\nA = CUDA.randn")
     @testset "Within-problem CUDA solve" begin
         A = Float32[-0.7 0.2; 0.3 -0.4]

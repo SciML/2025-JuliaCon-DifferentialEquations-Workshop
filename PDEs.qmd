@@ -169,14 +169,14 @@ end
 @time solve(
     brusselator_sparse,
     KenCarp47(linsolve = KrylovJL(precs = incompletelu), concrete_jac = true);
-    tstops = [1.1],
+    tstops = [1.1], reltol = 1e-8, abstol = 1e-10,
 );
 ```
 ```{julia}
 @time solve(
     brusselator_sparse,
     KenCarp47(linsolve = KrylovJL(precs = incompletelu), concrete_jac = true);
-    tstops = [1.1],
+    tstops = [1.1], reltol = 1e-8, abstol = 1e-10,
 );
 ```
 
