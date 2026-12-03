@@ -164,14 +164,24 @@ using LinearSolve
 #| output: false
 using IncompleteLU, OrdinaryDiffEqSDIRK
 incompletelu(W, p = nothing) = (ilu(convert(AbstractMatrix, W), τ = 50.0), I)
-@time solve(brusselator_sparse,
-    KenCarp47(linsolve = KrylovJL_GMRES(precs = incompletelu),
-        concrete_jac = true));
+@time solve(
+    brusselator_sparse,
+    KenCarp47(
+        linsolve = KrylovJL_GMRES(precs = incompletelu),
+        concrete_jac = true
+    ),
+    tstops = [1.1], reltol = 1.0e-8, abstol = 1.0e-10
+);
 ```
 ```{julia}
-@time solve(brusselator_sparse,
-    KenCarp47(linsolve = KrylovJL_GMRES(precs = incompletelu),
-        concrete_jac = true));
+@time solve(
+    brusselator_sparse,
+    KenCarp47(
+        linsolve = KrylovJL_GMRES(precs = incompletelu),
+        concrete_jac = true
+    ),
+    tstops = [1.1], reltol = 1.0e-8, abstol = 1.0e-10
+);
 ```
 
 ---
