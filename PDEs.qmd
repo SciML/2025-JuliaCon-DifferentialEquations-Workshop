@@ -63,24 +63,29 @@ end
 #| output: false
 
 using OrdinaryDiffEq, LinearAlgebra, SparseArrays
+using DiffEqCallbacks: PresetTimeCallback
 const N = 32
 const xyd_brusselator = range(0, stop = 1, length = N)
-brusselator_f(x, y, t) = (((x - 0.3)^2 + (y - 0.6)^2) <= 0.1^2) * (t >= 1.1) * 5.0
+brusselator_f(x, y) = (((x - 0.3)^2 + (y - 0.6)^2) <= 0.1^2) * 5.0
 function brusselator_loop(du, u, p, t)
-    A, B, alpha, dx = p
+    (; A, B, alpha, dx, forcing) = p
     alpha /= dx^2
-    @inbounds for i in 1:N, j in 1:N
+    return @inbounds for i in 1:N, j in 1:N
         x, y = xyd_brusselator[i], xyd_brusselator[j]
         ip1, im1, jp1, jm1 = clamp.((i + 1, i - 1, j + 1, j - 1), 1, N)
-        du[i, j, 1] = alpha * (u[im1, j,   1] + u[ip1, j,   1]
-                             + u[i,   jp1, 1] + u[i,   jm1, 1]
-                             -4u[i,   j,   1]) +
-                      B + u[i, j, 1]^2 * u[i, j, 2] - (A + 1) * u[i, j, 1] +
-                      brusselator_f(x, y, t)
-        du[i, j, 2] = alpha * (u[im1, j,   2] + u[ip1, j,   2]
-                             + u[i,   jp1, 2] + u[i,   jm1, 2]
-                             -4u[i,   j,   2]) +
-                      A * u[i, j, 1] - u[i, j, 1]^2 * u[i, j, 2]
+        du[i, j, 1] = alpha * (
+            u[im1, j, 1] + u[ip1, j, 1]
+                + u[i, jp1, 1] + u[i, jm1, 1]
+                - 4u[i, j, 1]
+        ) +
+            B + u[i, j, 1]^2 * u[i, j, 2] - (A + 1) * u[i, j, 1] +
+            (forcing[] ? brusselator_f(x, y) : 0.0)
+        du[i, j, 2] = alpha * (
+            u[im1, j, 2] + u[ip1, j, 2]
+                + u[i, jp1, 2] + u[i, jm1, 2]
+                - 4u[i, j, 2]
+        ) +
+            A * u[i, j, 1] - u[i, j, 1]^2 * u[i, j, 2]
     end
 end
 ```
@@ -91,7 +96,7 @@ end
 #| echo: true
 #| output: false
 
-p = (3.4, 1.0, 10.0, step(xyd_brusselator))
+p = (A = 3.4, B = 1.0, alpha = 10.0, dx = step(xyd_brusselator), forcing = Ref(false))
 function init_brusselator(xyd)
     u = zeros(N, N, 2)
     for i in 1:N, j in 1:N
@@ -99,10 +104,12 @@ function init_brusselator(xyd)
         u[i, j, 1] = 22 * (y * (1 - y))^(3 / 2)
         u[i, j, 2] = 27 * (x * (1 - x))^(3 / 2)
     end
-    u
+    return u
 end
 u0 = init_brusselator(xyd_brusselator)
 brusselator = ODEProblem(brusselator_loop, u0, (0.0, 11.5), p)
+fresh_brusselator(prob) = remake(prob; p = merge(prob.p, (forcing = Ref(false),)))
+brusselator_callback = PresetTimeCallback([1.1], integrator -> (integrator.p.forcing[] = true))
 ```
 
 ---
@@ -110,13 +117,13 @@ brusselator = ODEProblem(brusselator_loop, u0, (0.0, 11.5), p)
 ## Out of the box performance
 ```{julia}
 #| output: false
-solve(brusselator) #compile
-solve(brusselator, DefaultODEAlgorithm()) #compile
+solve(fresh_brusselator(brusselator); callback = brusselator_callback) #compile
+solve(fresh_brusselator(brusselator), DefaultODEAlgorithm(); callback = brusselator_callback) #compile
 ```
 ```{julia}
 #| echo: true
-@time solve(brusselator);
-@time solve(brusselator, DefaultODEAlgorithm());
+@time solve(fresh_brusselator(brusselator); callback = brusselator_callback);
+@time solve(fresh_brusselator(brusselator), DefaultODEAlgorithm(); callback = brusselator_callback);
 ```
 ---
 
@@ -128,17 +135,20 @@ using SparseConnectivityTracer, ADTypes
 detector = TracerSparsityDetector()
 du0 = copy(u0)
 jac_sparsity = ADTypes.jacobian_sparsity(
-    (du, u) -> brusselator_loop(du, u, p, 0.0), 
-    du0, 
-    u0, 
-    detector)
-brusselator_f_sparse = ODEFunction(brusselator_loop;
-    jac_prototype = float.(jac_sparsity))
+    (du, u) -> brusselator_loop(du, u, p, 0.0),
+    du0,
+    u0,
+    detector
+)
+brusselator_f_sparse = ODEFunction(
+    brusselator_loop;
+    jac_prototype = float.(jac_sparsity)
+)
 brusselator_sparse = ODEProblem(brusselator_f_sparse, u0, (0.0, 11.5), p)
-@time solve(brusselator_sparse, DefaultODEAlgorithm())
+@time solve(fresh_brusselator(brusselator_sparse), DefaultODEAlgorithm(); callback = brusselator_callback)
 ```
 ```{julia}
-@time solve(brusselator_sparse, DefaultODEAlgorithm());
+@time solve(fresh_brusselator(brusselator_sparse), DefaultODEAlgorithm(); callback = brusselator_callback);
 ```
 
 ---
@@ -149,12 +159,24 @@ brusselator_sparse = ODEProblem(brusselator_f_sparse, u0, (0.0, 11.5), p)
 #| echo: true
 #| output: false
 using LinearSolve
-@time solve(brusselator_sparse, DefaultODEAlgorithm(linsolve=KLUFactorization()))
-@time solve(brusselator_sparse, DefaultODEAlgorithm(linsolve=KrylovJL()))
+@time solve(
+    fresh_brusselator(brusselator_sparse), DefaultODEAlgorithm(linsolve = KLUFactorization());
+    callback = brusselator_callback
+)
+@time solve(
+    fresh_brusselator(brusselator_sparse), DefaultODEAlgorithm(linsolve = KrylovJL());
+    callback = brusselator_callback
+)
 ```
 ```{julia}
-@time solve(brusselator_sparse, DefaultODEAlgorithm(linsolve=KLUFactorization()))
-@time solve(brusselator_sparse, DefaultODEAlgorithm(linsolve=KrylovJL()));
+@time solve(
+    fresh_brusselator(brusselator_sparse), DefaultODEAlgorithm(linsolve = KLUFactorization());
+    callback = brusselator_callback
+)
+@time solve(
+    fresh_brusselator(brusselator_sparse), DefaultODEAlgorithm(linsolve = KrylovJL());
+    callback = brusselator_callback
+);
 ```
 
 ## Preconditioned Krylov
@@ -164,24 +186,56 @@ using LinearSolve
 #| output: false
 using IncompleteLU, OrdinaryDiffEqSDIRK
 incompletelu(W, p = nothing) = (ilu(convert(AbstractMatrix, W), τ = 50.0), I)
-@time solve(
-    brusselator_sparse,
+brusselator_warmup = @time solve(
+    fresh_brusselator(brusselator_sparse),
     KenCarp47(
         linsolve = KrylovJL_GMRES(precs = incompletelu),
         concrete_jac = true
-    ),
-    tstops = [1.1], reltol = 1.0e-8, abstol = 1.0e-10
+    );
+    callback = brusselator_callback, reltol = 1.0e-8, abstol = 1.0e-10
 );
 ```
 ```{julia}
-@time solve(
-    brusselator_sparse,
+brusselator_timed = @time solve(
+    fresh_brusselator(brusselator_sparse),
     KenCarp47(
         linsolve = KrylovJL_GMRES(precs = incompletelu),
         concrete_jac = true
-    ),
-    tstops = [1.1], reltol = 1.0e-8, abstol = 1.0e-10
+    );
+    callback = brusselator_callback, reltol = 1.0e-8, abstol = 1.0e-10
 );
+```
+
+```{julia}
+#| include: false
+using Test
+
+@testset "Brusselator forcing switch" begin
+    unforced! = (du, u, p, t) -> brusselator_loop(du, u, p, 0.0)
+    unforced_f = ODEFunction(unforced!; jac_prototype = brusselator_f_sparse.jac_prototype)
+    unforced_prob = remake(brusselator_sparse; f = unforced_f, tspan = (0.0, 1.1))
+    reference = solve(
+        unforced_prob, KenCarp47(linsolve = KLUFactorization());
+        reltol = 1.0e-11, abstol = 1.0e-13
+    )
+    @test reference.retcode == ReturnCode.Success
+    @test reference.t[end] == 1.1
+
+    du_unforced, du_at_switch = similar(u0), similar(u0)
+    unforced!(du_unforced, reference.u[end], brusselator_sparse.p, 1.1)
+    brusselator_loop(du_at_switch, reference.u[end], brusselator_sparse.p, 1.1)
+    @test du_at_switch == du_unforced
+
+    for sol in (brusselator_warmup, brusselator_timed)
+        @test sol.retcode == ReturnCode.Success
+        @test sol.t[end] == 11.5
+        switch_states = sol.u[sol.t .== 1.1]
+        @test !isempty(switch_states)
+        for state in switch_states
+            @test maximum(abs, state - reference.u[end]) <= 1.0e-5
+        end
+    end
+end
 ```
 
 ---
