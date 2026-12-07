@@ -226,6 +226,21 @@ using Test
     brusselator_loop(du_at_switch, reference.u[end], brusselator_sparse.p, 1.1)
     @test du_at_switch == du_unforced
 
+    forced! = function (du, u, p, t)
+        unforced!(du, u, p, t)
+        return @views du[:, :, 1] .+= brusselator_f.(xyd_brusselator, xyd_brusselator')
+    end
+    forced_reference, unforced_reference = map((forced!, unforced!)) do rhs!
+        f = ODEFunction(rhs!; jac_prototype = brusselator_f_sparse.jac_prototype)
+        solve(
+            remake(unforced_prob; f, u0 = reference.u[end], tspan = (1.1, 1.2)),
+            Rodas5P(linsolve = KLUFactorization()); reltol = 1.0e-11, abstol = 1.0e-13
+        )
+    end
+    @test forced_reference.retcode == ReturnCode.Success
+    @test unforced_reference.retcode == ReturnCode.Success
+    forcing_signal = maximum(abs, forced_reference.u[end] - unforced_reference.u[end])
+
     for sol in (brusselator_warmup, brusselator_timed)
         @test sol.retcode == ReturnCode.Success
         @test sol.t[end] == 11.5
@@ -234,6 +249,7 @@ using Test
         for state in switch_states
             @test maximum(abs, state - reference.u[end]) <= 1.0e-5
         end
+        @test maximum(abs, sol(1.2) - forced_reference.u[end]) <= 0.01 * forcing_signal
     end
 end
 ```
