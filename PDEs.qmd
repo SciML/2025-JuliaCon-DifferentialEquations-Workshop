@@ -159,6 +159,10 @@ using LinearSolve
 
 ## Preconditioned Krylov
 
+The forcing switches on at $t = 1.1$, so step to it exactly. At the default
+tolerances this solve reports success but is far off at $t = 11.5$. These
+timings use tighter tolerances than the ones above, so do not compare them.
+
 ```{julia}
 #| echo: true
 #| output: false
@@ -170,12 +174,14 @@ function incompletelu(A, p)
 end
 @time solve(brusselator_sparse,
     KenCarp47(linsolve = KrylovJL(precs = incompletelu),
-        concrete_jac = true));
+        concrete_jac = true),
+    tstops = [1.1], reltol = 1e-8, abstol = 1e-10);
 ```
 ```{julia}
 @time solve(brusselator_sparse,
     KenCarp47(linsolve = KrylovJL(precs = incompletelu),
-        concrete_jac = true));
+        concrete_jac = true),
+    tstops = [1.1], reltol = 1e-8, abstol = 1e-10);
 ```
 
 ---
