@@ -166,22 +166,22 @@ timings use tighter tolerances than the ones above, so do not compare them.
 ```{julia}
 #| echo: true
 #| output: false
-using IncompleteLU
-using OrdinaryDiffEqSDIRK
+using IncompleteLU, OrdinaryDiffEqSDIRK
 function incompletelu(A, p)
-    Pl = ilu(convert(AbstractMatrix, A), τ = 50.0)
-    Pl, LinearAlgebra.I
+    return ilu(convert(AbstractMatrix, A); τ = 50.0), I
 end
-@time solve(brusselator_sparse,
-    KenCarp47(linsolve = KrylovJL(precs = incompletelu),
-        concrete_jac = true),
-    tstops = [1.1], reltol = 1e-8, abstol = 1e-10);
+@time solve(
+    brusselator_sparse,
+    KenCarp47(linsolve = KrylovJL(precs = incompletelu), concrete_jac = true);
+    tstops = [1.1], reltol = 1e-8, abstol = 1e-10,
+);
 ```
 ```{julia}
-@time solve(brusselator_sparse,
-    KenCarp47(linsolve = KrylovJL(precs = incompletelu),
-        concrete_jac = true),
-    tstops = [1.1], reltol = 1e-8, abstol = 1e-10);
+@time solve(
+    brusselator_sparse,
+    KenCarp47(linsolve = KrylovJL(precs = incompletelu), concrete_jac = true);
+    tstops = [1.1], reltol = 1e-8, abstol = 1e-10,
+);
 ```
 
 ---
@@ -219,7 +219,8 @@ u = rand(4, 2)
 f1(du, u, p, t) = du .= 2u
 f2(du, u, p, t) = du .= 2u
 prob = SplitODEProblem(f1, f2, u, (0.0, 1.0))
-sol = solve(prob, KenCarp4());
+import OrdinaryDiffEqSDIRK as ODESDIRK
+sol = solve(prob, ODESDIRK.KenCarp4());
 ```
 
 NOTE: SplitODEProblems can be solved by standard ODE solvers (by definition, just
@@ -295,7 +296,7 @@ u = rand(4, 2)
 f1(du, u, p, t) = du .= 2u
 f2(du, u, p, t) = du .= 2u
 prob = SplitODEProblem(f1, f2, u, (0.0, 1.0))
-sol = solve(prob, KenCarp4());
+sol = solve(prob, ODESDIRK.KenCarp4());
 ```
 
 NOTE: SplitODEProblems can be solved by standard ODE solvers (by definition, just
