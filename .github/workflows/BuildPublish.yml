@@ -6,7 +6,8 @@ on:
       - '.github/workflows/BuildPublish.yml'
       - 'Project.toml'
       - 'custom.scss'
-      - 'index.qmd'
+      - '*.qmd'
+      - 'test/**'
   push:
     branches:
       - main
@@ -45,6 +46,10 @@ jobs:
       run: |
         using Pkg: Pkg
         Pkg.instantiate()
+
+    - name: Check notebook cell results
+      if: github.event_name == 'pull_request'
+      run: julia --color=yes --project test/notebook_cells.jl
 
     - name: Render presentation
       # Presentation will be rendered when publishing, no need to do it twice.

@@ -159,6 +159,10 @@ using LinearSolve
 
 ## Preconditioned Krylov
 
+The forcing switches on at $t = 1.1$, so step to it exactly. At the default
+tolerances this solve reports success but is far off at $t = 11.5$. These
+timings use tighter tolerances than the ones above, so do not compare them.
+
 ```{julia}
 #| echo: true
 #| output: false
@@ -265,7 +269,11 @@ function update_func(A, u, p, t)
     A[1, 1] = 0
     A[2, 1] = sin(t)
     A[1, 2] = -1
+    A[2, 2] = 0
 end
+magnus_A = MatrixOperator(ones(2, 2); update_func! = update_func)
+magnus_prob = ODEProblem(magnus_A, ones(2), (0.0, 5.0))
+magnus_sol = solve(magnus_prob, MagnusMidpoint(), dt = 1 / 4)
 ```
 
 ## SplitODEProblem and IMEX methods
