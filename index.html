@@ -902,8 +902,8 @@ u: 121-element Vector{Vector{Float64}}:
  [1.0, 1.0]
  [0.7477293614981243, 1.0258828420877586]
  [0.4846168770197237, 1.0809910052153802]
- [0.20770867768163248, 1.1304780421849812]
- [-0.07743720021742456, 1.142040711171155]
+ [0.2077086776816325, 1.1304780421849812]
+ [-0.07743720021742452, 1.142040711171155]
  [-0.35815132720055304, 1.0921780876094724]
  [-0.6176147554090752, 0.9719724825053363]
  [-0.8389265268887828, 0.7897594565342917]
@@ -911,11 +911,11 @@ u: 121-element Vector{Vector{Float64}}:
  [-1.1229624436986743, 0.34234573310103056]
  ⋮
  [-7495.028632347559, 35809.99852774761]
- [-16389.32411929311, 35412.37325589443]
- [-25281.821639996506, 35980.17344234276]
+ [-16389.324119293113, 35412.37325589443]
+ [-25281.82163999651, 35980.17344234276]
  [-34549.27933515689, 38583.24788622997]
- [-44825.122533718866, 44203.92282104652]
- [-56978.455843667, 53749.358580935586]
+ [-44825.122533718866, 44203.92282104653]
+ [-56978.455843667, 53749.35858093559]
  [-72097.60641851061, 68065.2458523157]
  [-91470.65975493801, 87887.39535208608]
  [-116539.7869763494, 113671.55135864494]</code></pre>
@@ -1084,8 +1084,8 @@ y_{1} + y_{2} + y_{3} - 1
 </div>
 <div id="46" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-stdout">
-<pre><code>  0.000034 seconds (5 allocations: 78.242 KiB)
-  0.000017 seconds (3 allocations: 96 bytes)</code></pre>
+<pre><code>  0.000035 seconds (5 allocations: 78.242 KiB)
+  0.000011 seconds (3 allocations: 96 bytes)</code></pre>
 </div>
 </div>
 </section>
@@ -1100,8 +1100,8 @@ y_{1} + y_{2} + y_{3} - 1
 </div>
 <div id="50" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-stdout">
-<pre><code>  0.525914 seconds (4 allocations: 762.941 MiB, 18.16% gc time)
-  0.167838 seconds (1 allocation: 16 bytes)</code></pre>
+<pre><code>  0.587100 seconds (4 allocations: 762.941 MiB, 53.71% gc time)
+  0.095044 seconds (1 allocation: 16 bytes)</code></pre>
 </div>
 </div>
 </section>
@@ -1136,8 +1136,8 @@ y_{1} + y_{2} + y_{3} - 1
 </div>
 <div id="56" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-stdout">
-<pre><code>  0.000267 seconds (12.01 k allocations: 592.172 KiB)
-  0.000130 seconds (1.31 k allocations: 133.836 KiB)</code></pre>
+<pre><code>  0.000315 seconds (11.91 k allocations: 591.484 KiB)
+  0.000159 seconds (1.01 k allocations: 55.273 KiB)</code></pre>
 </div>
 </div>
 </section>
@@ -1150,8 +1150,8 @@ y_{1} + y_{2} + y_{3} - 1
 </div>
 <div id="60" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-stdout">
-<pre><code>  0.000127 seconds (2.00 k allocations: 62.695 KiB)
-  0.000034 seconds (3 allocations: 15.695 KiB)</code></pre>
+<pre><code>  0.000110 seconds (2.00 k allocations: 62.695 KiB)
+  0.000012 seconds (3 allocations: 15.695 KiB)</code></pre>
 </div>
 </div>
 </section>
@@ -1256,7 +1256,7 @@ y_{1} + y_{2} + y_{3} - 1
 <span id="cb42-9"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
 <span id="cb42-10"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">sin</span>(<span class="fu">f</span>(x))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
-<pre><code>sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*x)</code></pre>
+<pre><code>sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(x)*x)</code></pre>
 </div>
 </div>
 </section>
@@ -1265,7 +1265,7 @@ y_{1} + y_{2} + y_{3} - 1
 <div id="66" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb44-1"><a href="" aria-hidden="true" tabindex="-1"></a>Symbolics.<span class="fu">derivative</span>(<span class="fu">sin</span>(<span class="fu">f</span>(x)),x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
-<pre><code>cos(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*x)*(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x) + cos(x)*sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*x + cos(sin(x)*x)*(sin(x) + cos(x)*x)*sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*x + cos(sin(sin(x)*x)*sin(x)*x)*(sin(sin(x)*x)*sin(x) + cos(x)*sin(sin(x)*x)*x + cos(sin(x)*x)*(sin(x) + cos(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*x + cos(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x) + cos(x)*sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*x + cos(sin(x)*x)*(sin(x) + cos(x)*x)*sin(sin(sin(x)*x)*sin(x)*x)*sin(x)*x + cos(sin(sin(x)*x)*sin(x)*x)*(sin(sin(x)*x)*sin(x) + cos(x)*sin(sin(x)*x)*x + cos(sin(x)*x)*(sin(x) + cos(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*x + cos(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x) + cos(x)*sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*x + cos(sin(x)*x)*(sin(x) + cos(x)*x)*sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(x)*x + cos(sin(sin(x)*x)*sin(x)*x)*(sin(sin(x)*x)*sin(x) + cos(x)*sin(sin(x)*x)*x + cos(sin(x)*x)*(sin(x) + cos(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x + cos(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x) + cos(x)*sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*x + cos(sin(x)*x)*(sin(x) + cos(x)*x)*sin(sin(sin(x)*x)*sin(x)*x)*sin(x)*x + cos(sin(sin(x)*x)*sin(x)*x)*(sin(sin(x)*x)*sin(x) + cos(x)*sin(sin(x)*x)*x + cos(sin(x)*x)*(sin(x) + cos(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)</code></pre>
+<pre><code>cos(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(x)*x)*(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(x) + cos(x)*sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*x + cos(sin(x)*x)*(sin(x) + cos(x)*x)*sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(x)*x + cos(sin(sin(x)*x)*sin(x)*x)*(sin(sin(x)*x)*sin(x) + cos(x)*sin(sin(x)*x)*x + cos(sin(x)*x)*(sin(x) + cos(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(x)*x + cos(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x) + cos(x)*sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*x + cos(sin(x)*x)*(sin(x) + cos(x)*x)*sin(sin(sin(x)*x)*sin(x)*x)*sin(x)*x + cos(sin(sin(x)*x)*sin(x)*x)*(sin(sin(x)*x)*sin(x) + cos(x)*sin(sin(x)*x)*x + cos(sin(x)*x)*(sin(x) + cos(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(x)*x + cos(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x) + cos(x)*sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*x + cos(sin(x)*x)*(sin(x) + cos(x)*x)*sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(x)*x + cos(sin(sin(x)*x)*sin(x)*x)*(sin(sin(x)*x)*sin(x) + cos(x)*sin(sin(x)*x)*x + cos(sin(x)*x)*(sin(x) + cos(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x + cos(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x) + cos(x)*sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*x + cos(sin(x)*x)*(sin(x) + cos(x)*x)*sin(sin(sin(x)*x)*sin(x)*x)*sin(x)*x + cos(sin(sin(x)*x)*sin(x)*x)*(sin(sin(x)*x)*sin(x) + cos(x)*sin(sin(x)*x)*x + cos(sin(x)*x)*(sin(x) + cos(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)*sin(sin(x)*x)*sin(x)*x)</code></pre>
 </div>
 </div>
 </section>
@@ -1307,7 +1307,7 @@ y_{1} + y_{2} + y_{3} - 1
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb50-1"><a href="" aria-hidden="true" tabindex="-1"></a>(<span class="fu">substitute</span>(<span class="fu">sin</span>(<span class="fu">f</span>(x)),x<span class="op">=&gt;</span><span class="fl">1</span>), <span class="fu">substitute</span>(Symbolics.<span class="fu">derivative</span>(<span class="fu">sin</span>(<span class="fu">f</span>(x)),x),x<span class="op">=&gt;</span><span class="fl">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
 <div class="ansi-escaped-output">
-<pre>(sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>))), cos(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)))*(cos(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)) + sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)) + cos(sin(<span class="ansi-blue-fg">1</span>))*(cos(<span class="ansi-blue-fg">1</span>) + sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>))) + cos(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*(cos(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)) + sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)) + cos(sin(<span class="ansi-blue-fg">1</span>))*(cos(<span class="ansi-blue-fg">1</span>) + sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)) + cos(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)))*(cos(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)) + sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)) + cos(sin(<span class="ansi-blue-fg">1</span>))*(cos(<span class="ansi-blue-fg">1</span>) + sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>))) + cos(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*(cos(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)) + sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)) + cos(sin(<span class="ansi-blue-fg">1</span>))*(cos(<span class="ansi-blue-fg">1</span>) + sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)) + cos(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)))*(cos(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)) + sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)) + cos(sin(<span class="ansi-blue-fg">1</span>))*(cos(<span class="ansi-blue-fg">1</span>) + sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>))) + cos(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*(cos(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)) + sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)) + cos(sin(<span class="ansi-blue-fg">1</span>))*(cos(<span class="ansi-blue-fg">1</span>) + sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)) + cos(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)))*(cos(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)) + sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)) + cos(sin(<span class="ansi-blue-fg">1</span>))*(cos(<span class="ansi-blue-fg">1</span>) + sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>))) + cos(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*(cos(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)) + sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)) + cos(sin(<span class="ansi-blue-fg">1</span>))*(cos(<span class="ansi-blue-fg">1</span>) + sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)))*sin(sin(<span class="ansi-blue-fg">1</span>))))</pre>
+<pre>(sin(sin(sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>)), cos(sin(sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*(cos(<span class="ansi-blue-fg">1</span>)*sin(sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>)) + sin(sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>) + cos(sin(<span class="ansi-blue-fg">1</span>))*(cos(<span class="ansi-blue-fg">1</span>) + sin(<span class="ansi-blue-fg">1</span>))*sin(sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>) + cos(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*(cos(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)) + sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>) + cos(sin(<span class="ansi-blue-fg">1</span>))*(cos(<span class="ansi-blue-fg">1</span>) + sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>) + cos(sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*(cos(<span class="ansi-blue-fg">1</span>)*sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>)) + sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>) + cos(sin(<span class="ansi-blue-fg">1</span>))*(cos(<span class="ansi-blue-fg">1</span>) + sin(<span class="ansi-blue-fg">1</span>))*sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>) + cos(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*(cos(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)) + sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>) + cos(sin(<span class="ansi-blue-fg">1</span>))*(cos(<span class="ansi-blue-fg">1</span>) + sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>) + cos(sin(sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*(cos(<span class="ansi-blue-fg">1</span>)*sin(sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>)) + sin(sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>) + cos(sin(<span class="ansi-blue-fg">1</span>))*(cos(<span class="ansi-blue-fg">1</span>) + sin(<span class="ansi-blue-fg">1</span>))*sin(sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>) + cos(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*(cos(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)) + sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>) + cos(sin(<span class="ansi-blue-fg">1</span>))*(cos(<span class="ansi-blue-fg">1</span>) + sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>) + cos(sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*(cos(<span class="ansi-blue-fg">1</span>)*sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>)) + sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>) + cos(sin(<span class="ansi-blue-fg">1</span>))*(cos(<span class="ansi-blue-fg">1</span>) + sin(<span class="ansi-blue-fg">1</span>))*sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>) + cos(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*(cos(<span class="ansi-blue-fg">1</span>)*sin(sin(<span class="ansi-blue-fg">1</span>)) + sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>) + cos(sin(<span class="ansi-blue-fg">1</span>))*(cos(<span class="ansi-blue-fg">1</span>) + sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>))*sin(sin(<span class="ansi-blue-fg">1</span>))*sin(<span class="ansi-blue-fg">1</span>)))</pre>
 </div>
 </div>
 </div>
@@ -1573,48 +1573,48 @@ Stacktrace:
 <div class="cell-output cell-output-display" data-execution_count="1">
 <pre><code>retcode: Success
 Interpolation: specialized 4th (Rodas6P = 5th) order "free" stiffness-aware interpolation
-t: 30-element Vector{Float64}:
+t: 31-element Vector{Float64}:
    0.0
-   0.0005947255478699067
-   0.0008772709447214101
-   0.001888974771531394
-   0.0026531788462227732
-   0.00428514266416995
-   0.006114844573218179
-   0.009903820567537207
-   0.018838699941125265
-   0.05125010616636831
+   0.0006414115717842827
+   0.0009464297197667545
+   0.0020124011737876536
+   0.002849707512939331
+   0.004579990304363771
+   0.006559042213871647
+   0.010630334880259724
+   0.020345383805364672
+   0.0560548877924927
    ⋮
-  14.08399882341296
-  18.064245574564268
-  23.071027722930566
-  29.36961911360645
-  37.31345087526937
-  47.383736417191145
-  60.29649643089118
-  77.31282415463247
+  19.167955145892684
+  24.32786119747951
+  30.89829797363905
+  39.546317751838
+  52.813108415673675
+  66.07989907950935
+  81.45460795670441
+  98.39647182474222
  100.0
-u: 30-element Vector{Vector{Float64}}:
+u: 31-element Vector{Vector{Float64}}:
  [1.0, 0.0, 0.0]
- [0.9999753481156567, 2.069201508603711e-5, 3.8122702146092656e-7]
- [0.9999636367092729, 2.6832657553083408e-5, 4.2518132217984904e-6]
- [0.9999217080636391, 3.4943093082696804e-5, 3.1982077984122205e-5]
- [0.9998900456354056, 3.585604355352382e-5, 5.813274494854368e-5]
- [0.9998224580671944, 3.6059390668692906e-5, 0.00011569555436139939]
- [0.9997467261899325, 3.605333670274612e-5, 0.0001804210525499036]
- [0.9995900502199121, 3.6028269093016026e-5, 0.0003143139985756189]
- [0.9992213911594134, 3.596909831821972e-5, 0.0006292299457370909]
- [0.9978934311510388, 3.575685331539318e-5, 0.0017620234841203767]
+ [0.9999685677613008, 1.9496671184810327e-5, -2.9359756777161686e-6]
+ [0.9999536206536663, 2.5237192807860636e-5, -8.012963934725928e-7]
+ [0.9999013886848865, 3.266745859194924e-5, 1.9286279919169215e-5]
+ [0.9998603691121604, 3.354424996212831e-5, 4.001710419432336e-5]
+ [0.9997756271289239, 3.3730628706094805e-5, 8.44599512030057e-5]
+ [0.9996787419785663, 3.37261608488145e-5, 0.00013547262426038062]
+ [0.999479566104797, 3.3705215655362623e-5, 0.0002403016542767384]
+ [0.999005021346274, 3.365516055000604e-5, 0.0004897671557710854]
+ [0.9972695575432069, 3.347312437516159e-5, 0.0013985613957103547]
  ⋮
- [0.7595104454849949, 1.5397510716155156e-5, 0.14566518598565917]
- [0.7213156308541441, 1.4103899899110965e-5, 0.15649574331240457]
- [0.6785575585599122, 1.2920486430589473e-5, 0.16526709333416711]
- [0.630573650676295, 1.1829583727377349e-5, 0.17146286023606447]
- [0.5766353352132929, 1.0808876288901649e-5, 0.17454868569098386]
- [0.5160292588536765, 9.832013434522836e-6, 0.17396865223194663]
- [0.44798940474420884, 8.86498242245666e-6, 0.16913042671770478]
- [0.3712822542381513, 7.856202441072327e-6, 0.15925805493238432]
- [0.28711094607334603, 6.762383354317615e-6, 0.14369193135612]</code></pre>
+ [0.5568026319162562, 1.3519437694256668e-5, 0.09712476995937377]
+ [0.4880073389341191, 1.2165871781580362e-5, 0.09717596758770407]
+ [0.4139291958066388, 1.0806456657357166e-5, 0.09473843094228745]
+ [0.33432849483660093, 9.383605185964655e-6, 0.0895337959368258]
+ [0.24165723923827073, 7.672208188658264e-6, 0.08016117891888724]
+ [0.17478671667726545, 6.313451260213427e-6, 0.07087368249001738]
+ [0.1198464799304331, 5.032872101062642e-6, 0.06109203312635802]
+ [0.0786437886501138, 3.886870262970853e-6, 0.0517897721926757]
+ [0.07553714443242537, 3.7900862952145156e-6, 0.0509887031294257]</code></pre>
 </div>
 </div>
 </section>
@@ -1645,69 +1645,73 @@ u: 30-element Vector{Vector{Float64}}:
 <div class="cell-output cell-output-stdout">
 <div class="ansi-escaped-output">
 <pre><span class="ansi-yellow-fg ansi-bold">┌ </span><span class="ansi-yellow-fg ansi-bold">Warning: </span>Verbosity toggle: dt_epsilon 
-<span class="ansi-yellow-fg ansi-bold">│ </span> At t=370.67198348848603, dt was forced below floating point epsilon 5.684341886080802e-14. Aborting. There is either an error in your model specification or the true solution is unstable (or it cannot be represented in Float64 precision).
+<span class="ansi-yellow-fg ansi-bold">│ </span> At t=258.8248864221952, dt was forced below floating point epsilon 5.684341886080802e-14. Aborting. There is either an error in your model specification or the true solution is unstable (or it cannot be represented in Float64 precision).
 <span class="ansi-yellow-fg ansi-bold">│ </span>
 <span class="ansi-yellow-fg ansi-bold">│ </span>Diagnostics:
 <span class="ansi-yellow-fg ansi-bold">│ </span>
+<span class="ansi-yellow-fg ansi-bold">│ </span>State Analysis:
+<span class="ansi-yellow-fg ansi-bold">│ </span>  u[3] = 1.306e+06 has grown &gt;1e6× its initial value
+<span class="ansi-yellow-fg ansi-bold">│ </span>  u[2] = -1.305e+06 has grown &gt;1e6× its initial value
+<span class="ansi-yellow-fg ansi-bold">│ </span>
 <span class="ansi-yellow-fg ansi-bold">│ </span>Jacobian Analysis:
-<span class="ansi-yellow-fg ansi-bold">│ </span>  row(s) [1, 2, 3] have unusually large entries (e.g. J[3,2] = -1.456e+13, J[2,2] = 1.456e+13, J[1,2] = 2.428e+09, J[1,3] = -2.427e+09, J[2,3] = 2.427e+09), suggesting a singularity in those equation(s)
+<span class="ansi-yellow-fg ansi-bold">│ </span>  row(s) [1, 2, 3] have unusually large entries (e.g. J[3,2] = -1.268e+13, J[2,2] = 1.268e+13, J[1,2] = 2.114e+09, J[1,3] = -2.113e+09, J[2,3] = 2.113e+09), suggesting a singularity in those equation(s)
 <span class="ansi-yellow-fg ansi-bold">│ </span>  column(s) [2, 3] have unusually large entries, suggesting those state component(s) are diverging
 <span class="ansi-yellow-fg ansi-bold">│ </span>
 <span class="ansi-yellow-fg ansi-bold">│ </span>Error Analysis:
-<span class="ansi-yellow-fg ansi-bold">│ </span>  step error estimate EEst = 5.431 (a step is accepted when EEst &lt;= 1)
+<span class="ansi-yellow-fg ansi-bold">│ </span>  step error estimate EEst = 70.13 (a step is accepted when EEst &lt;= 1)
 <span class="ansi-yellow-fg ansi-bold">│ </span>  largest contributors to EEst = internalnorm(atmp), where atmp is the tolerance-weighted local error per state component:
-<span class="ansi-yellow-fg ansi-bold">│ </span>    atmp[2] = 5.431, u[2] = -4.128e+05, uprev[2] = -2.427e+05
-<span class="ansi-yellow-fg ansi-bold">│ </span>    atmp[3] = -5.431, u[3] = 4.129e+05, uprev[3] = 2.428e+05
-<span class="ansi-yellow-fg ansi-bold">│ </span>    atmp[1] = 5.43, u[1] = -137.7, uprev[1] = -80.99
-<span class="ansi-yellow-fg ansi-bold">└ </span><span class="ansi-bright-black-fg">@ DiffEqBase ~/.julia/packages/DiffEqBase/FiGUR/src/check_error.jl:44</span>
+<span class="ansi-yellow-fg ansi-bold">│ </span>    atmp[2] = 70.13, u[2] = -1.305e+06, uprev[2] = -2.113e+05
+<span class="ansi-yellow-fg ansi-bold">│ </span>    atmp[3] = -70.13, u[3] = 1.306e+06, uprev[3] = 2.114e+05
+<span class="ansi-yellow-fg ansi-bold">│ </span>    atmp[1] = 70.13, u[1] = -435.4, uprev[1] = -70.49
+<span class="ansi-yellow-fg ansi-bold">└ </span><span class="ansi-bright-black-fg">@ DiffEqBase ~/.julia/packages/DiffEqBase/q7JlL/src/check_error.jl:44</span>
 </pre>
 </div>
 </div>
 <div class="cell-output cell-output-display" data-execution_count="1">
 <pre><code>retcode: Unstable
 Interpolation: specialized 4th (Rodas6P = 5th) order "free" stiffness-aware interpolation
-t: 111-element Vector{Float64}:
+t: 110-element Vector{Float64}:
    0.0
-   0.0005946443034489946
-   0.0008771628954500643
-   0.0019715860945194548
-   0.0027495509667456912
-   0.004413724908125971
-   0.0063567696727653165
-   0.010413029375314197
-   0.020782227663301782
-   0.06068922196971554
+   0.000641343223616858
+   0.00094632983244783
+   0.002082525662742386
+   0.002928864809577038
+   0.004686594417175349
+   0.006759187687687229
+   0.01105089374674093
+   0.021966859586274298
+   0.06376246949811264
    ⋮
- 370.671983488484
- 370.6719834884846
- 370.67198348848507
- 370.6719834884854
- 370.67198348848564
- 370.6719834884858
- 370.6719834884859
- 370.671983488486
- 370.67198348848603
-u: 111-element Vector{Vector{Float64}}:
+ 258.8248864221929
+ 258.82488642219363
+ 258.82488642219414
+ 258.82488642219454
+ 258.82488642219477
+ 258.82488642219494
+ 258.82488642219505
+ 258.82488642219516
+ 258.8248864221952
+u: 110-element Vector{Vector{Float64}}:
  [1.0, 0.0, 0.0]
- [0.9999753514832169, 2.068973794566234e-5, 3.8062547650762514e-7]
- [0.999963641187746, 2.6830667076693765e-5, 4.249975399307862e-6]
- [0.9999182849152678, 3.51428721739664e-5, 3.470831933682513e-5]
- [0.9998860533352645, 3.5899901052587994e-5, 6.150122864099313e-5]
- [0.9998171344528511, 3.606015619178864e-5, 0.00012024453950682281]
- [0.9997367163885421, 3.605177734372257e-5, 0.0001889762586021766]
- [0.9995690096660418, 3.602488857519308e-5, 0.00033229235745647125]
- [0.9991413486124128, 3.595626632051108e-5, 0.0006975788442699274]
- [0.9975094160040728, 3.5695735034470955e-5, 0.002089138491142381]
+ [0.9999685711106254, 1.949503474493458e-5, -2.936103886783453e-6]
+ [0.9999536255484479, 2.5235628928868337e-5, -8.023114020041059e-7]
+ [0.9998979529975084, 3.281909250956695e-5, 2.094455810266351e-5]
+ [0.9998564915944096, 3.357552902837865e-5, 4.202820412953376e-5]
+ [0.9997704071842011, 3.373128955258792e-5, 8.720793517837138e-5]
+ [0.9996689461890489, 3.372516192389135e-5, 0.00014062996206360632]
+ [0.9994590018975227, 3.3703043674839196e-5, 0.00025112073611652924]
+ [0.9989259187327139, 3.3646829046653643e-5, 0.0005313106509155733]
+ [0.9968967725371269, 3.3434228519415e-5, 0.0015930511935194922]
  ⋮
- [-5.1737547372901815, -15454.612426174614, 15459.797511211833]
- [-7.2970547415475435, -21820.254738156516, 21827.56312319796]
- [-10.342429889783693, -30950.277883647566, 30960.63164383718]
- [-14.59144073276056, -43688.80058534761, 43703.40335638005]
- [-20.42055364461699, -61164.46901014946, 61184.900894093735]
- [-28.869669587940262, -86494.90534466697, 86523.78634455448]
- [-40.46717753407672, -121264.22011318771, 121304.69862102123]
- [-57.29605073337162, -171717.16586254755, 171774.47324358052]
- [-80.98511630381093, -242736.96610396207, 242817.96255056522]</code></pre>
+ [-4.461620386596886, -13357.143281773757, 13361.617237882801]
+ [-6.272436085203031, -18785.961793480492, 18792.246565288053]
+ [-8.869986936719123, -26573.411923261243, 26582.29424592023]
+ [-12.585707892370014, -37713.13558996748, 37725.73363358202]
+ [-17.60017726412782, -52746.50684695737, 52764.11935994343]
+ [-24.616789741627944, -73782.30246396798, 73806.93158943139]
+ [-35.412931952002005, -106149.12643369149, 106184.55170136539]
+ [-51.38955511931201, -154047.03042104005, 154098.432311881]
+ [-70.48601727720667, -211298.21171438304, 211368.71006738208]</code></pre>
 </div>
 </div>
 </section>
@@ -1916,8 +1920,8 @@ V(x,y+1,t) &amp;= V(x,y,t)
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb80-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="pp">@time</span> <span class="fu">solve</span>(brusselator);</span>
 <span id="cb80-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="pp">@time</span> <span class="fu">solve</span>(brusselator, <span class="fu">DefaultODEAlgorithm</span>());</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  0.518538 seconds (54.43 k allocations: 29.104 MiB)
-  0.483688 seconds (30.95 k allocations: 28.331 MiB)</code></pre>
+<pre><code>  1.032180 seconds (93.38 k allocations: 37.963 MiB)
+  1.188218 seconds (51.94 k allocations: 36.598 MiB, 5.16% gc time)</code></pre>
 </div>
 </div>
 </section>
@@ -1939,7 +1943,7 @@ V(x,y+1,t) &amp;= V(x,y,t)
 </div>
 <div id="110" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-stdout">
-<pre><code>  0.498806 seconds (30.95 k allocations: 28.707 MiB)</code></pre>
+<pre><code>  1.200190 seconds (51.95 k allocations: 37.095 MiB, 5.48% gc time)</code></pre>
 </div>
 </div>
 </section>
@@ -1952,13 +1956,14 @@ V(x,y+1,t) &amp;= V(x,y,t)
 </div>
 <div id="114" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-stdout">
-<pre><code>  0.249115 seconds (8.37 k allocations: 22.777 MiB, 32.58% gc time)
-  0.487754 seconds (30.79 k allocations: 28.738 MiB)</code></pre>
+<pre><code>  0.213561 seconds (9.39 k allocations: 25.079 MiB)
+  1.155664 seconds (51.95 k allocations: 37.158 MiB, 3.09% gc time)</code></pre>
 </div>
 </div>
 </section>
 <section class="slide level2">
 <h2>Preconditioned Krylov</h2>
+<p>The forcing switches on at <span class="math inline">\(t = 1.1\)</span>, so step to it exactly. At the default tolerances this solve reports success but is far off at <span class="math inline">\(t = 11.5\)</span>. These timings use tighter tolerances than the ones above, so do not compare them.</p>
 <div id="116" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb86"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb86-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="im">using</span> <span class="bu">IncompleteLU</span>, <span class="bu">OrdinaryDiffEqSDIRK</span></span>
 <span id="cb86-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">incompletelu</span>(A, p)</span>
@@ -1972,7 +1977,7 @@ V(x,y+1,t) &amp;= V(x,y,t)
 </div>
 <div id="118" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-stdout">
-<pre><code>  1.332404 seconds (80.05 k allocations: 417.949 MiB, 4.79% gc time)</code></pre>
+<pre><code>  1.788236 seconds (81.49 k allocations: 430.996 MiB, 3.87% gc time)</code></pre>
 </div>
 </div>
 </section>
@@ -2023,10 +2028,10 @@ t: 5-element Vector{Float64}:
  1.0
 u: 5-element Vector{Vector{Float64}}:
  [0.1, 0.1]
- [0.16528262442126224, 0.16528262442126226]
- [0.27318345935580035, 0.2731834593558004]
- [0.4515247911080591, 0.45152479110805926]
- [0.7462920246560222, 0.7462920246560226]</code></pre>
+ [0.16528262442126226, 0.16528262442126226]
+ [0.2731834593558004, 0.2731834593558004]
+ [0.4515247911080592, 0.45152479110805915]
+ [0.7462920246560224, 0.7462920246560223]</code></pre>
 </div>
 </div>
 </section>
@@ -2048,9 +2053,56 @@ u: 5-element Vector{Vector{Float64}}:
 <span id="cb91-3"><a href="" aria-hidden="true" tabindex="-1"></a>    A[<span class="fl">1</span>, <span class="fl">1</span>] <span class="op">=</span> <span class="fl">0</span></span>
 <span id="cb91-4"><a href="" aria-hidden="true" tabindex="-1"></a>    A[<span class="fl">2</span>, <span class="fl">1</span>] <span class="op">=</span> <span class="fu">sin</span>(t)</span>
 <span id="cb91-5"><a href="" aria-hidden="true" tabindex="-1"></a>    A[<span class="fl">1</span>, <span class="fl">2</span>] <span class="op">=</span> <span class="op">-</span><span class="fl">1</span></span>
-<span id="cb91-6"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb91-6"><a href="" aria-hidden="true" tabindex="-1"></a>    A[<span class="fl">2</span>, <span class="fl">2</span>] <span class="op">=</span> <span class="fl">0</span></span>
+<span id="cb91-7"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">end</span></span>
+<span id="cb91-8"><a href="" aria-hidden="true" tabindex="-1"></a>magnus_A <span class="op">=</span> <span class="fu">MatrixOperator</span>(<span class="fu">ones</span>(<span class="fl">2</span>, <span class="fl">2</span>); update_func! <span class="op">=</span> update_func)</span>
+<span id="cb91-9"><a href="" aria-hidden="true" tabindex="-1"></a>magnus_prob <span class="op">=</span> <span class="fu">ODEProblem</span>(magnus_A, <span class="fu">ones</span>(<span class="fl">2</span>), (<span class="fl">0.0</span>, <span class="fl">5.0</span>))</span>
+<span id="cb91-10"><a href="" aria-hidden="true" tabindex="-1"></a>magnus_sol <span class="op">=</span> <span class="fu">solve</span>(magnus_prob, <span class="fu">MagnusMidpoint</span>(), dt <span class="op">=</span> <span class="fl">1</span> <span class="op">/</span> <span class="fl">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
-<pre><code>update_func (generic function with 1 method)</code></pre>
+<pre><code>retcode: Success
+Interpolation: 3rd order Hermite
+t: 21-element Vector{Float64}:
+ 0.0
+ 0.25
+ 0.5
+ 0.75
+ 1.0
+ 1.25
+ 1.5
+ 1.75
+ 2.0
+ 2.25
+ ⋮
+ 3.0
+ 3.25
+ 3.5
+ 3.75
+ 4.0
+ 4.25
+ 4.5
+ 4.75
+ 5.0
+u: 21-element Vector{Vector{Float64}}:
+ [1.0, 1.0]
+ [0.7464309911509269, 1.0272346643349157]
+ [0.48207364084690985, 1.0835881465078867]
+ [0.20403709521632749, 1.1339218160500812]
+ [-0.08205673987496874, 1.145671980010444]
+ [-0.36348757237016804, 1.0951844759357794]
+ [-0.6234095599433869, 0.9735574013900984]
+ [-0.8449232372747125, 0.7893262356892616]
+ [-1.0152328706201688, 0.566373676148463]
+ [-1.1287174499823214, 0.33747863519817606]
+ ⋮
+ [-1.190663933353165, -0.09114064238886908]
+ [-1.1672654086695509, -0.09603137872546764]
+ [-1.1516467628614528, -0.029068272158918378]
+ [-1.1611126185852345, 0.10497835084704728]
+ [-1.21191459393255, 0.3028534268501008]
+ [-1.319947627805359, 0.56515450233854]
+ [-1.5017436782444862, 0.8963546680049964]
+ [-1.7751584185388913, 1.3023003032613483]
+ [-2.159114317040092, 1.7851177942242424]</code></pre>
 </div>
 </div>
 </section>
@@ -2096,10 +2148,10 @@ t: 5-element Vector{Float64}:
  1.0
 u: 5-element Vector{Vector{Float64}}:
  [0.1, 0.1]
- [0.16528262442126224, 0.16528262442126226]
- [0.27318345935580035, 0.2731834593558004]
- [0.4515247911080591, 0.45152479110805926]
- [0.7462920246560222, 0.7462920246560226]</code></pre>
+ [0.16528262442126226, 0.16528262442126226]
+ [0.2731834593558004, 0.2731834593558004]
+ [0.4515247911080592, 0.45152479110805915]
+ [0.7462920246560224, 0.7462920246560223]</code></pre>
 </div>
 </div>
 <!-- Local Variables: -->
