@@ -36,8 +36,11 @@ julia --project test/gpu.jl
 julia --project test/resolve.jl
 ```
 
-The GPU examples require CUDA.jl 6.2 or later and a working CUDA device. On such a
-machine, run `julia --project test/gpu.jl --cuda` to check both ensemble backends,
-including the adaptive solves shown in the slides, and the within-problem CUDA
-example. This check passes all 56 assertions on a Tesla T4 (Julia 1.12.6, CUDA
-runtime 13.0).
+The project resolves with CUDA.jl 5.9 (together with DiffEqGPU.jl 3.18, the last
+series that allows CUDA.jl 5) or with CUDA.jl 6.2 and later. CUDA.jl 5.9.7 does not
+load on Julia 1.13; use Julia 1.12 or earlier with CUDA.jl 5. The GPU examples
+require a working CUDA device. On such a machine, run
+`julia --project test/gpu.jl --cuda` to check both ensemble backends, including
+the adaptive solves shown in the slides, and the within-problem CUDA example. This
+check passes all 56 assertions on a Tesla T4 with CUDA.jl 6 (Julia 1.12.6, CUDA
+runtime 13.0). It has not been run on a CUDA device with CUDA.jl 5.
