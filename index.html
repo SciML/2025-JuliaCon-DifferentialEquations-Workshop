@@ -1084,8 +1084,8 @@ y_{1} + y_{2} + y_{3} - 1
 </div>
 <div id="46" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-stdout">
-<pre><code>  0.000035 seconds (5 allocations: 78.242 KiB)
-  0.000011 seconds (3 allocations: 96 bytes)</code></pre>
+<pre><code>  0.000040 seconds (5 allocations: 78.242 KiB)
+  0.000025 seconds (3 allocations: 96 bytes)</code></pre>
 </div>
 </div>
 </section>
@@ -1100,8 +1100,8 @@ y_{1} + y_{2} + y_{3} - 1
 </div>
 <div id="50" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-stdout">
-<pre><code>  0.587100 seconds (4 allocations: 762.941 MiB, 53.71% gc time)
-  0.095044 seconds (1 allocation: 16 bytes)</code></pre>
+<pre><code>  0.608616 seconds (4 allocations: 762.941 MiB, 59.40% gc time)
+  0.053494 seconds (1 allocation: 16 bytes)</code></pre>
 </div>
 </div>
 </section>
@@ -1136,8 +1136,8 @@ y_{1} + y_{2} + y_{3} - 1
 </div>
 <div id="56" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-stdout">
-<pre><code>  0.000315 seconds (11.91 k allocations: 591.484 KiB)
-  0.000159 seconds (1.01 k allocations: 55.273 KiB)</code></pre>
+<pre><code>  0.000292 seconds (11.91 k allocations: 591.484 KiB)
+  0.000158 seconds (1.01 k allocations: 55.273 KiB)</code></pre>
 </div>
 </div>
 </section>
@@ -1150,8 +1150,8 @@ y_{1} + y_{2} + y_{3} - 1
 </div>
 <div id="60" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-stdout">
-<pre><code>  0.000110 seconds (2.00 k allocations: 62.695 KiB)
-  0.000012 seconds (3 allocations: 15.695 KiB)</code></pre>
+<pre><code>  0.000077 seconds (2.00 k allocations: 62.695 KiB)
+  0.000016 seconds (3 allocations: 15.695 KiB)</code></pre>
 </div>
 </div>
 </section>
@@ -1573,48 +1573,48 @@ Stacktrace:
 <div class="cell-output cell-output-display" data-execution_count="1">
 <pre><code>retcode: Success
 Interpolation: specialized 4th (Rodas6P = 5th) order "free" stiffness-aware interpolation
-t: 31-element Vector{Float64}:
+t: 30-element Vector{Float64}:
    0.0
-   0.0006414115717842827
-   0.0009464297197667545
-   0.0020124011737876536
-   0.002849707512939331
-   0.004579990304363771
-   0.006559042213871647
-   0.010630334880259724
-   0.020345383805364672
-   0.0560548877924927
+   0.0006304975450531985
+   0.0009297359005432667
+   0.001972199220215451
+   0.0027919522252915227
+   0.004493176693939546
+   0.006427036820651824
+   0.0104091865022484
+   0.019848253477409122
+   0.05336463155412255
    ⋮
-  19.167955145892684
-  24.32786119747951
-  30.89829797363905
-  39.546317751838
-  52.813108415673675
-  66.07989907950935
-  81.45460795670441
-  98.39647182474222
+  14.293128280610375
+  18.34453706412413
+  23.44782653786651
+  29.873668785163854
+  37.98356405408779
+  48.28636043193147
+  61.65794855029371
+  81.14255894485817
  100.0
-u: 31-element Vector{Vector{Float64}}:
+u: 30-element Vector{Vector{Float64}}:
  [1.0, 0.0, 0.0]
- [0.9999685677613008, 1.9496671184810327e-5, -2.9359756777161686e-6]
- [0.9999536206536663, 2.5237192807860636e-5, -8.012963934725928e-7]
- [0.9999013886848865, 3.266745859194924e-5, 1.9286279919169215e-5]
- [0.9998603691121604, 3.354424996212831e-5, 4.001710419432336e-5]
- [0.9997756271289239, 3.3730628706094805e-5, 8.44599512030057e-5]
- [0.9996787419785663, 3.37261608488145e-5, 0.00013547262426038062]
- [0.999479566104797, 3.3705215655362623e-5, 0.0002403016542767384]
- [0.999005021346274, 3.365516055000604e-5, 0.0004897671557710854]
- [0.9972695575432069, 3.347312437516159e-5, 0.0013985613957103547]
+ [0.9999731327728246, 1.9815402350751202e-5, 9.457846001765417e-7]
+ [0.9999603818230286, 2.56433667522866e-5, 4.970803804125635e-6]
+ [0.9999159671614192, 3.319804172691482e-5, 3.1735023858207375e-5]
+ [0.9998810503368536, 3.4100521251464486e-5, 5.781034829602304e-5]
+ [0.9998086154184939, 3.429288684603973e-5, 0.00011357682167461863]
+ [0.9997263204769863, 3.428662898372378e-5, 0.00017714837774608587]
+ [0.9995570120228755, 3.426151052413858e-5, 0.00030791264107571056]
+ [0.9991565013836886, 3.420192528764721e-5, 0.0006170508717393065]
+ [0.997743452934293, 3.3992686032800354e-5, 0.0017055442934867666]
  ⋮
- [0.5568026319162562, 1.3519437694256668e-5, 0.09712476995937377]
- [0.4880073389341191, 1.2165871781580362e-5, 0.09717596758770407]
- [0.4139291958066388, 1.0806456657357166e-5, 0.09473843094228745]
- [0.33432849483660093, 9.383605185964655e-6, 0.0895337959368258]
- [0.24165723923827073, 7.672208188658264e-6, 0.08016117891888724]
- [0.17478671667726545, 6.313451260213427e-6, 0.07087368249001738]
- [0.1198464799304331, 5.032872101062642e-6, 0.06109203312635802]
- [0.0786437886501138, 3.886870262970853e-6, 0.0517897721926757]
- [0.07553714443242537, 3.7900862952145156e-6, 0.0509887031294257]</code></pre>
+ [0.7191003266431973, 1.3301370660367222e-5, 0.1419778829024039]
+ [0.6698531389830309, 1.1815262203693138e-5, 0.1537331504136733]
+ [0.6140985616371197, 1.0401842406897348e-5, 0.1639027439932502]
+ [0.5512680194145884, 9.04109938610472e-6, 0.17202561946512868]
+ [0.48091706326611466, 7.707136408063648e-6, 0.17762209348156727]
+ [0.40278731732473, 6.366785460145624e-6, 0.1801983707878717]
+ [0.31621352792829227, 4.9646917400353155e-6, 0.1792405450019444]
+ [0.21337012712300332, 3.2973410764110605e-6, 0.17365674198814857]
+ [0.13400113631679994, 1.9177322401541603e-6, 0.16670930876987652]</code></pre>
 </div>
 </div>
 </section>
@@ -1642,76 +1642,51 @@ u: 31-element Vector{Vector{Float64}}:
 <span id="cb66-15"><a href="" aria-hidden="true" tabindex="-1"></a>prob <span class="op">=</span> DE.<span class="fu">ODEProblem</span>(rober!, [<span class="fl">1.0</span>, <span class="fl">0.0</span>, <span class="fl">0.0</span>], (<span class="fl">0.0</span>, <span class="fl">1e5</span>), </span>
 <span id="cb66-16"><a href="" aria-hidden="true" tabindex="-1"></a>                     (<span class="fl">0.04</span>, <span class="fl">3e7</span>, <span class="fl">1e4</span>, A, cache))</span>
 <span id="cb66-17"><a href="" aria-hidden="true" tabindex="-1"></a>sol <span class="op">=</span> DE.<span class="fu">solve</span>(prob, DE.<span class="fu">Rodas5P</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<div class="ansi-escaped-output">
-<pre><span class="ansi-yellow-fg ansi-bold">┌ </span><span class="ansi-yellow-fg ansi-bold">Warning: </span>Verbosity toggle: dt_epsilon 
-<span class="ansi-yellow-fg ansi-bold">│ </span> At t=258.8248864221952, dt was forced below floating point epsilon 5.684341886080802e-14. Aborting. There is either an error in your model specification or the true solution is unstable (or it cannot be represented in Float64 precision).
-<span class="ansi-yellow-fg ansi-bold">│ </span>
-<span class="ansi-yellow-fg ansi-bold">│ </span>Diagnostics:
-<span class="ansi-yellow-fg ansi-bold">│ </span>
-<span class="ansi-yellow-fg ansi-bold">│ </span>State Analysis:
-<span class="ansi-yellow-fg ansi-bold">│ </span>  u[3] = 1.306e+06 has grown &gt;1e6× its initial value
-<span class="ansi-yellow-fg ansi-bold">│ </span>  u[2] = -1.305e+06 has grown &gt;1e6× its initial value
-<span class="ansi-yellow-fg ansi-bold">│ </span>
-<span class="ansi-yellow-fg ansi-bold">│ </span>Jacobian Analysis:
-<span class="ansi-yellow-fg ansi-bold">│ </span>  row(s) [1, 2, 3] have unusually large entries (e.g. J[3,2] = -1.268e+13, J[2,2] = 1.268e+13, J[1,2] = 2.114e+09, J[1,3] = -2.113e+09, J[2,3] = 2.113e+09), suggesting a singularity in those equation(s)
-<span class="ansi-yellow-fg ansi-bold">│ </span>  column(s) [2, 3] have unusually large entries, suggesting those state component(s) are diverging
-<span class="ansi-yellow-fg ansi-bold">│ </span>
-<span class="ansi-yellow-fg ansi-bold">│ </span>Error Analysis:
-<span class="ansi-yellow-fg ansi-bold">│ </span>  step error estimate EEst = 70.13 (a step is accepted when EEst &lt;= 1)
-<span class="ansi-yellow-fg ansi-bold">│ </span>  largest contributors to EEst = internalnorm(atmp), where atmp is the tolerance-weighted local error per state component:
-<span class="ansi-yellow-fg ansi-bold">│ </span>    atmp[2] = 70.13, u[2] = -1.305e+06, uprev[2] = -2.113e+05
-<span class="ansi-yellow-fg ansi-bold">│ </span>    atmp[3] = -70.13, u[3] = 1.306e+06, uprev[3] = 2.114e+05
-<span class="ansi-yellow-fg ansi-bold">│ </span>    atmp[1] = 70.13, u[1] = -435.4, uprev[1] = -70.49
-<span class="ansi-yellow-fg ansi-bold">└ </span><span class="ansi-bright-black-fg">@ DiffEqBase ~/.julia/packages/DiffEqBase/q7JlL/src/check_error.jl:44</span>
-</pre>
-</div>
-</div>
 <div class="cell-output cell-output-display" data-execution_count="1">
-<pre><code>retcode: Unstable
+<pre><code>retcode: Success
 Interpolation: specialized 4th (Rodas6P = 5th) order "free" stiffness-aware interpolation
-t: 110-element Vector{Float64}:
-   0.0
-   0.000641343223616858
-   0.00094632983244783
-   0.002082525662742386
-   0.002928864809577038
-   0.004686594417175349
-   0.006759187687687229
-   0.01105089374674093
-   0.021966859586274298
-   0.06376246949811264
-   ⋮
- 258.8248864221929
- 258.82488642219363
- 258.82488642219414
- 258.82488642219454
- 258.82488642219477
- 258.82488642219494
- 258.82488642219505
- 258.82488642219516
- 258.8248864221952
-u: 110-element Vector{Vector{Float64}}:
+t: 746-element Vector{Float64}:
+      0.0
+      0.0006304659716014784
+      0.0009296743693800265
+      0.0020372144782389023
+      0.002865065198037968
+      0.004588027560652266
+      0.006607642111726824
+      0.01078516163772586
+      0.02129385419391687
+      0.06122639897939567
+      ⋮
+  98951.73981517646
+  99097.06935072763
+  99242.3988862788
+  99387.72842182996
+  99533.05795738113
+  99678.38749293229
+  99823.71702848346
+  99969.04656403462
+ 100000.0
+u: 746-element Vector{Vector{Float64}}:
  [1.0, 0.0, 0.0]
- [0.9999685711106254, 1.949503474493458e-5, -2.936103886783453e-6]
- [0.9999536255484479, 2.5235628928868337e-5, -8.023114020041059e-7]
- [0.9998979529975084, 3.281909250956695e-5, 2.094455810266351e-5]
- [0.9998564915944096, 3.357552902837865e-5, 4.202820412953376e-5]
- [0.9997704071842011, 3.373128955258792e-5, 8.720793517837138e-5]
- [0.9996689461890489, 3.372516192389135e-5, 0.00014062996206360632]
- [0.9994590018975227, 3.3703043674839196e-5, 0.00025112073611652924]
- [0.9989259187327139, 3.3646829046653643e-5, 0.0005313106509155733]
- [0.9968967725371269, 3.3434228519415e-5, 0.0015930511935194922]
+ [0.9999731341182178, 1.981467758835849e-5, 9.454697420393681e-7]
+ [0.9999603844448821, 2.5642413337090283e-5, 4.969731263705272e-6]
+ [0.9999131975627283, 3.334570600145571e-5, 3.372731177987823e-5]
+ [0.9998779365531039, 3.413110222435285e-5, 6.018547284763768e-5]
+ [0.9998045779391826, 3.4293436722604354e-5, 0.0001166951233639381]
+ [0.9997186373078726, 3.428552029561941e-5, 0.00018308344535099844]
+ [0.9995410372231489, 3.42591312206103e-5, 0.0003202481718937025]
+ [0.9990952629519142, 3.419282612057762e-5, 0.0006642943504409925]
+ [0.9974140311215577, 3.394412421861874e-5, 0.0019588126231153084]
  ⋮
- [-4.461620386596886, -13357.143281773757, 13361.617237882801]
- [-6.272436085203031, -18785.961793480492, 18792.246565288053]
- [-8.869986936719123, -26573.411923261243, 26582.29424592023]
- [-12.585707892370014, -37713.13558996748, 37725.73363358202]
- [-17.60017726412782, -52746.50684695737, 52764.11935994343]
- [-24.616789741627944, -73782.30246396798, 73806.93158943139]
- [-35.412931952002005, -106149.12643369149, 106184.55170136539]
- [-51.38955511931201, -154047.03042104005, 154098.432311881]
- [-70.48601727720667, -211298.21171438304, 211368.71006738208]</code></pre>
+ [-1.928516181120973e123, -6.360582689505329e-6, 1.213202569507733e123]
+ [-2.929708112757191e123, -6.599947436851758e-6, 1.843038417359134e123]
+ [-4.4506702665912806e123, -6.328804433145451e-6, 2.799854445774816e123]
+ [-6.761242096325329e123, -6.63594460008268e-6, 4.2534028828100406e123]
+ [-1.0271350593701424e124, -6.28802825757432e-6, 6.461563068322369e123]
+ [-1.560373693408633e124, -6.682134253515704e-6, 9.816092770013843e123]
+ [-2.3704439264051004e124, -6.235706428604846e-6, 1.4912131360583463e124]
+ [-3.6010632786022685e124, -6.741402370577473e-6, 2.265378566863151e124]
+ [-3.9364939697115168e124, -6.4719355903348046e-6, 2.4763933254268846e124]</code></pre>
 </div>
 </div>
 </section>
@@ -1920,8 +1895,8 @@ V(x,y+1,t) &amp;= V(x,y,t)
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode julia code-with-copy"><code class="sourceCode julia"><span id="cb80-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="pp">@time</span> <span class="fu">solve</span>(brusselator);</span>
 <span id="cb80-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="pp">@time</span> <span class="fu">solve</span>(brusselator, <span class="fu">DefaultODEAlgorithm</span>());</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  1.032180 seconds (93.38 k allocations: 37.963 MiB)
-  1.188218 seconds (51.94 k allocations: 36.598 MiB, 5.16% gc time)</code></pre>
+<pre><code>  0.499873 seconds (93.40 k allocations: 37.855 MiB, 12.05% gc time)
+  0.426639 seconds (51.92 k allocations: 36.643 MiB)</code></pre>
 </div>
 </div>
 </section>
@@ -1943,7 +1918,7 @@ V(x,y+1,t) &amp;= V(x,y,t)
 </div>
 <div id="110" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-stdout">
-<pre><code>  1.200190 seconds (51.95 k allocations: 37.095 MiB, 5.48% gc time)</code></pre>
+<pre><code>  0.544396 seconds (51.93 k allocations: 37.141 MiB, 22.83% gc time)</code></pre>
 </div>
 </div>
 </section>
@@ -1956,8 +1931,8 @@ V(x,y+1,t) &amp;= V(x,y,t)
 </div>
 <div id="114" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-stdout">
-<pre><code>  0.213561 seconds (9.39 k allocations: 25.079 MiB)
-  1.155664 seconds (51.95 k allocations: 37.158 MiB, 3.09% gc time)</code></pre>
+<pre><code>  0.178627 seconds (9.39 k allocations: 25.079 MiB, 35.10% gc time)
+  0.413115 seconds (51.93 k allocations: 37.203 MiB)</code></pre>
 </div>
 </div>
 </section>
@@ -1977,7 +1952,7 @@ V(x,y+1,t) &amp;= V(x,y,t)
 </div>
 <div id="118" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-stdout">
-<pre><code>  1.788236 seconds (81.49 k allocations: 430.996 MiB, 3.87% gc time)</code></pre>
+<pre><code>  0.848044 seconds (81.38 k allocations: 430.719 MiB, 6.54% gc time)</code></pre>
 </div>
 </div>
 </section>
